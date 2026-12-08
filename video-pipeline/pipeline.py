@@ -191,7 +191,9 @@ def upload_and_comment(
 
     if final_privacy != upload_status:
         youtube.videos().update(
-            part="status", body={"id": video_id, "status": {"privacyStatus": final_privacy}}
+            part="status", body={"id": video_id, "status": {
+                # status 를 통째로 덮어쓰므로 퍼가기 허용·아동용 아님을 함께 다시 보낸다
+                "privacyStatus": final_privacy, "embeddable": True, "selfDeclaredMadeForKids": False}}
         ).execute()
 
     return {"success": True, "video_id": video_id, "comment_id": comment_id}

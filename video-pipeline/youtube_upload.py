@@ -196,7 +196,8 @@ def upload_video(file_path, title, description, tags, privacy_status, credential
             },
             "status": {
                 "privacyStatus": privacy_status,
-                "madeForKids": False
+                "selfDeclaredMadeForKids": False,
+                "embeddable": True  # 외부 사이트 퍼가기 허용
             },
             "contentDetails": {
                 "syntheticMedia": {
@@ -292,7 +293,10 @@ def upload_video(file_path, title, description, tags, privacy_status, credential
                         "id": video_id,
                         "status": {
                             "privacyStatus": "private",
-                            "publishAt": scheduled_publish_at
+                            "publishAt": scheduled_publish_at,
+                            # videos.update 는 status 를 통째로 덮어써서 빠진 값이 기본값(퍼가기 금지)으로 바뀐다
+                            "embeddable": True,
+                            "selfDeclaredMadeForKids": False
                         }
                     }
                 ).execute()
