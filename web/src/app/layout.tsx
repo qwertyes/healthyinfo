@@ -1,40 +1,23 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Geist_Mono, Gowun_Batang, Noto_Sans_KR, Black_Han_Sans } from "next/font/google";
+// 글꼴은 next/font/google 대신 @fontsource 패키지로 직접 포함한다. 2026-12-24 Vercel 빌드 서버에서
+// 구글 폰트 CSS를 받아 처리하는 단계가 깨져("next/font/google queries have exactly one entry")
+// 글 하나 올릴 때마다 배포가 실패했다 — 로컬 빌드는 정상이라 외부 의존이 원인. 글꼴 파일을
+// 패키지에 담아 두면 빌드 중 인터넷에서 아무것도 받지 않는다. 한글 글꼴은 unicode-range로
+// 잘게 나뉘어 있어 브라우저는 화면에 나온 글자에 필요한 조각만 내려받는다.
 import { AuthStatus } from "@/components/auth-status";
+// 본문/UI용 한글 고딕
+import "@fontsource/noto-sans-kr/400.css";
+import "@fontsource/noto-sans-kr/500.css";
+import "@fontsource/noto-sans-kr/700.css";
+import "@fontsource/noto-sans-kr/900.css";
+// 헤드라인용 한글 세리프 — 에디토리얼(매거진) 톤
+import "@fontsource/gowun-batang/400.css";
+import "@fontsource/gowun-batang/700.css";
+// video-pipeline/compose_video.py가 영상 제목/자막에 쓰는 것과 같은 폰트 — 헤더 워드마크 등 작은 브랜드 터치용
+import "@fontsource/black-han-sans/400.css";
+import "@fontsource/geist-mono/400.css";
 import "./globals.css";
-
-// 본문/UI용 — 한글 글리프를 지원하는 폰트로 교체 (기존 Geist는 latin 서브셋뿐이라
-// 한글 텍스트는 사실상 브라우저 기본 폰트로 렌더링되고 있었음).
-// next/font/google의 CJK 폰트는 subsets로 한글을 따로 선택할 수 없다 — 한글 글리프가
-// 기본으로 포함되고, subsets 옵션은 추가로 곁들일 라틴 계열 스크립트만 고른다.
-const notoSansKr = Noto_Sans_KR({
-  variable: "--font-noto-sans-kr",
-  subsets: ["latin"],
-  weight: ["400", "500", "700", "900"],
-});
-
-// 헤드라인용 — "세련되고 지적인" 톤으로 재정비하면서 도입한 한글 세리프. 절제된 획 디테일이
-// 에디토리얼(매거진) 톤에 맞아서, 굵고 임팩트 있던 Black Han Sans 대신 "읽는" 자리의 기본
-// 헤드라인 서체로 쓴다.
-const gowunBatang = Gowun_Batang({
-  variable: "--font-gowun-batang",
-  subsets: ["latin"],
-  weight: ["400", "700"],
-});
-
-// video-pipeline/compose_video.py가 영상 제목/자막에 쓰는 것과 같은 폰트 — 채널과의
-// 연결점을 남기기 위해 헤더 워드마크 등 작은 브랜드 터치로만 쓴다(헤드라인 전체엔 안 씀).
-const blackHanSans = Black_Han_Sans({
-  variable: "--font-black-han-sans",
-  subsets: ["latin"],
-  weight: "400",
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 const SITE_TITLE = "한끼정답 — 맞춤 식단 & 건강정보";
 const SITE_DESCRIPTION = "오늘 뭐 먹지 고민될 때, 내 목표와 활동량에 맞춘 하루 식단 목표를 30초 만에 확인하세요.";
@@ -63,7 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="ko"
-      className={`${notoSansKr.variable} ${gowunBatang.variable} ${blackHanSans.variable} ${geistMono.variable} h-full antialiased`}
+      className="h-full antialiased"
     >
       <body className="min-h-full flex flex-col">
         {/* deploy-check-20260904-2-public-repo */}
