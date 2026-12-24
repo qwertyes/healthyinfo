@@ -30,3 +30,6 @@ video-pipeline/cta_style_state.json
 
 # Claude Code local state
 .claude/
+
+# 계정 복구 코드 등 비밀 파일이 실수로 커밋되지 않게
+*recovery-codes*
